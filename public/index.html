@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kudos</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>🎉 Kudos</h1>
+    <div class="user-switcher">
+      <label for="currentUser">Viewing as:</label>
+      <select id="currentUser"></select>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2>Give Kudos</h2>
+      <form id="kudosForm">
+        <label for="recipient">To</label>
+        <select id="recipient" required></select>
+
+        <label for="message">Message <span id="charCount">0/500</span></label>
+        <textarea id="message" maxlength="500" required
+          placeholder="Say something nice..."></textarea>
+
+        <button type="submit">Submit Kudos</button>
+        <p id="formError" class="error"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Recent Kudos</h2>
+      <div id="feed" class="feed"></div>
+    </section>
+
+    <section class="card admin-only" id="adminPanel" hidden>
+      <h2>🛡️ Admin: Moderation</h2>
+      <div id="adminFeed" class="feed"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
